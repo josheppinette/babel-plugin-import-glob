@@ -43,6 +43,24 @@ import * as videos from './videos/*.mp4'
 console.log(videos['example-1'])
 ```
 
+_Lazy_
+
+```js
+import pages from './pages/*.ts?lazy&pick=attributes&chunk=pages/[name]'
+
+console.log(pages['example-1'].attributes)
+const page = await pages['example-1'].load()
+```
+
+- `lazy` makes each member `{ load: () => import('./member') }`.
+- `pick=a,b` copies each member's `a` and `b` exports onto it, so they are
+  there before it loads. Each must be a named `const` export with a static
+  value, so `default` cannot be picked.
+- `chunk=x/[name]` names each member's webpack chunk.
+
+The glob directories and picked files are listed in
+`result.metadata['import-glob']`, so a bundler can watch them.
+
 ## Install
 
 ```sh
